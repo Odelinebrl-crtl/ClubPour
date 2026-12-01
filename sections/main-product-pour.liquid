@@ -4096,6 +4096,19 @@ aspect-ratio: 3 / 4 !important;
   }
 }
 
+.pour-review__image {
+  margin-top: 14px;
+  max-width: 220px;
+}
+
+.pour-review__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+  object-fit: cover;
+}
+
 
 </style>
 
@@ -4530,21 +4543,48 @@ overlay.addEventListener(
                 {% endfor %}
               </div>
 
-              <div class="pour-review__details">
-                <p><strong>Recommande ?</strong>
-                  {{ block.settings.recommend | default: 'Non' }}
-                </p>
+          
+<div class="pour-review__details">
+
+  {% if block.settings.product_name != blank %}
+    <p>
+      <strong>Produit</strong>
+      {{ block.settings.product_name | escape }}
+    </p>
+  {% endif %}
+
+  <p>
+    <strong>Recommande ?</strong>
+    {{ block.settings.recommend | default: 'Non' }}
+  </p>
+
                 {% if block.settings.size != blank %}
                   <p><strong>Taille</strong> {{ block.settings.size | escape }}</p>
                 {% endif %}
               </div>
             </div>
 
-            <div class="pour-review__content">
-              <div class="pour-review__comment">
-                {{ block.settings.comment | escape | newline_to_br }}
-              </div>
-            </div>
+         
+<div class="pour-review__content">
+
+  <div class="pour-review__comment">
+    {{ block.settings.comment | escape | newline_to_br }}
+  </div>
+
+  {% if block.settings.review_image != blank %}
+    <div class="pour-review__image">
+      {{
+        block.settings.review_image
+        | image_url: width: 1200
+        | image_tag:
+          loading: 'lazy',
+          alt: 'Photo jointe à un avis client'
+      }}
+    </div>
+  {% endif %}
+
+</div>
+
 
             <div class="pour-review__date">
               {{ block.settings.review_date | escape }}
