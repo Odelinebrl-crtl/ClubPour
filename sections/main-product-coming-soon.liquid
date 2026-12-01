@@ -6028,10 +6028,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
       for (let page = 1; page <= totalPages; page++) {
 
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = page;
-
+      const button = document.createElement('button');
+button.type = 'button';
+button.setAttribute('data-page', page);
+button.textContent = page;
         if (page === currentPage) {
           button.classList.add('is-active');
         }
