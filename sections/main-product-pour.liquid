@@ -5973,7 +5973,15 @@ document.addEventListener('DOMContentLoaded', function () {
     const perPage = 5;
     const totalPages = Math.ceil(reviews.length / perPage);
     let currentPage = 1;
+function scrollToReviews() {
+  const position =
+    section.getBoundingClientRect().top + window.scrollY - 110;
 
+  window.scrollTo({
+    top: position,
+    behavior: 'smooth'
+  });
+}
     if (totalPages <= 1) return;
 
     pagination.classList.add('is-visible');
@@ -5998,11 +6006,11 @@ document.addEventListener('DOMContentLoaded', function () {
         if (page === currentPage) {
           button.classList.add('is-active');
         }
-
-        button.addEventListener('click', function () {
-          currentPage = page;
-          renderPage();
-        });
+button.addEventListener('click', function () {
+  currentPage = page;
+  renderPage();
+  scrollToReviews();
+});
 
         pagesContainer.appendChild(button);
       }
@@ -6011,19 +6019,21 @@ document.addEventListener('DOMContentLoaded', function () {
       next.disabled = currentPage === totalPages;
     }
 
-    previous.addEventListener('click', function () {
-      if (currentPage > 1) {
-        currentPage--;
-        renderPage();
-      }
-    });
+ previous.addEventListener('click', function () {
+  if (currentPage > 1) {
+    currentPage--;
+    renderPage();
+    scrollToReviews();
+  }
+});
 
-    next.addEventListener('click', function () {
-      if (currentPage < totalPages) {
-        currentPage++;
-        renderPage();
-      }
-    });
+next.addEventListener('click', function () {
+  if (currentPage < totalPages) {
+    currentPage++;
+    renderPage();
+    scrollToReviews();
+  }
+});
 
     renderPage();
   });
