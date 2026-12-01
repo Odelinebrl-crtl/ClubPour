@@ -12,6 +12,21 @@
     "main": {
       "type": "main-product-coming-soon",
       "blocks": {
+        "customer_review_7HXBBF": {
+          "type": "customer_review",
+          "settings": {
+            "customer_name": "Mael LAVOISIER",
+            "country_flag": "🇫🇷",
+            "rating": 5,
+            "verified": true,
+            "recommend": "Oui",
+            "product_name": "T-shirt AMARENA",
+            "size": "XS",
+            "review_date": "28/11/2026",
+            "comment": "T-shirt de très bonne qualité, avec une coupe oversize parfaitement maîtrisée. Le design est également très bien imprimé et semble durable. Mention spéciale pour le packaging, particulièrement soigné et complet : un vrai plus pour une marque émergente !",
+            "review_image": "shopify://shop_images/IMG_9351.jpg"
+          }
+        },
         "customer_review_76QCdn": {
           "type": "customer_review",
           "settings": {
@@ -86,6 +101,7 @@
         }
       },
       "block_order": [
+        "customer_review_7HXBBF",
         "customer_review_76QCdn",
         "customer_review_ndhc8p",
         "customer_review_tzpWAh",
