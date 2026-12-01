@@ -12,6 +12,76 @@
     "main": {
       "type": "main-product-pour",
       "blocks": {
+        "customer_review_pVCm8h": {
+          "type": "customer_review",
+          "settings": {
+            "customer_name": "",
+            "product_name": "",
+            "country_flag": "🇫🇷",
+            "rating": 5,
+            "verified": true,
+            "recommend": "Oui",
+            "size": "",
+            "review_date": "",
+            "comment": ""
+          }
+        },
+        "customer_review_k8CGM4": {
+          "type": "customer_review",
+          "settings": {
+            "customer_name": "",
+            "product_name": "",
+            "country_flag": "",
+            "rating": 5,
+            "verified": true,
+            "recommend": "Oui",
+            "size": "",
+            "review_date": "",
+            "comment": ""
+          }
+        },
+        "customer_review_gULUGK": {
+          "type": "customer_review",
+          "settings": {
+            "customer_name": "",
+            "product_name": "",
+            "country_flag": "",
+            "rating": 5,
+            "verified": true,
+            "recommend": "Oui",
+            "size": "",
+            "review_date": "",
+            "comment": ""
+          }
+        },
+        "customer_review_mJ8xJY": {
+          "type": "customer_review",
+          "settings": {
+            "customer_name": "Doriane ORVAIN",
+            "product_name": "T-shirt AMARENA",
+            "country_flag": "🇫🇷",
+            "rating": 5,
+            "verified": true,
+            "recommend": "Oui",
+            "size": "XS, S",
+            "review_date": "18/11/2026",
+            "comment": "Envoie rapide, une super qualité, les tee-shirts sont super beau ! Mercii 😘"
+          }
+        },
+        "customer_review_7j64Rp": {
+          "type": "customer_review",
+          "settings": {
+            "customer_name": "Eric BROUILLER",
+            "product_name": "T-shirt PEPERONCINO",
+            "country_flag": "🇫🇷",
+            "rating": 5,
+            "verified": true,
+            "recommend": "Oui",
+            "size": "M, M, L",
+            "review_date": "16/11/2026",
+            "comment": "Apres commande du tee-shirt Peperoncino noir je suis ravie de mon achat car deja le  design est tres sympa et la matiere de tres  bonne qualité. Hate de voir la nouvelle collection."
+          }
+        },
         "customer_review_WG9zyY": {
           "type": "customer_review",
           "settings": {
@@ -23,12 +93,17 @@
             "verified": true,
             "recommend": "Oui",
             "size": "S",
-            "review_date": "14/10/2026",
+            "review_date": "14/11/2026",
             "comment": "Colis reçu rapidement, la qualité du t-shirt et incroyable. Et le design et top"
           }
         }
       },
       "block_order": [
+        "customer_review_pVCm8h",
+        "customer_review_k8CGM4",
+        "customer_review_gULUGK",
+        "customer_review_mJ8xJY",
+        "customer_review_7j64Rp",
         "customer_review_WG9zyY"
       ],
       "settings": {
