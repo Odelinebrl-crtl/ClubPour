@@ -981,91 +981,7 @@
   <div class="product-page-pour__style-with-grid">
   </div>
 </div>
-{% assign reviews_count = 0 %}
-{% assign reviews_total = 0 %}
 
-{% for block in section.blocks %}
-  {% if block.type == 'customer_review' %}
-    {% assign reviews_count = reviews_count | plus: 1 %}
-    {% assign reviews_total = reviews_total | plus: block.settings.rating %}
-  {% endif %}
-{% endfor %}
-
-{% if reviews_count > 0 %}
-  {% assign reviews_average = reviews_total | times: 1.0 | divided_by: reviews_count %}
-
-  <section class="pour-reviews" data-pour-reviews>
-    <div class="pour-reviews__summary">
-      <div class="pour-reviews__score">
-        {{ reviews_average | round: 1 }}
-      </div>
-      <div class="pour-reviews__stars">★★★★★</div>
-      <div class="pour-reviews__count">
-        Basé sur {{ reviews_count }} avis
-      </div>
-    </div>
-
-    <div class="pour-reviews__list" data-reviews-list>
-      {% for block in section.blocks %}
-        {% if block.type == 'customer_review' %}
-          <article
-            class="pour-review"
-            data-review-item
-            {{ block.shopify_attributes }}
-          >
-            <div class="pour-review__customer">
-              <div class="pour-review__name">
-                {{ block.settings.customer_name | escape }}
-                {{ block.settings.country_flag }}
-              </div>
-
-              {% if block.settings.verified %}
-                <div class="pour-review__verified">
-                  <span>✓</span> Acheteur vérifié
-                </div>
-              {% endif %}
-
-              <div class="pour-review__stars">
-                {% for i in (1..5) %}
-                  {% if i <= block.settings.rating %}
-                    ★
-                  {% else %}
-                    <span class="is-empty">★</span>
-                  {% endif %}
-                {% endfor %}
-              </div>
-
-              <div class="pour-review__details">
-                <p><strong>Recommande ?</strong>
-                  {{ block.settings.recommend | default: 'Non' }}
-                </p>
-                {% if block.settings.size != blank %}
-                  <p><strong>Taille</strong> {{ block.settings.size | escape }}</p>
-                {% endif %}
-              </div>
-            </div>
-
-            <div class="pour-review__content">
-              <div class="pour-review__comment">
-                {{ block.settings.comment | escape | newline_to_br }}
-              </div>
-            </div>
-
-            <div class="pour-review__date">
-              {{ block.settings.review_date | escape }}
-            </div>
-          </article>
-        {% endif %}
-      {% endfor %}
-    </div>
-
-    <div class="pour-reviews__pagination" data-reviews-pagination>
-      <button type="button" data-reviews-prev aria-label="Page précédente">‹</button>
-      <div data-reviews-pages></div>
-      <button type="button" data-reviews-next aria-label="Page suivante">›</button>
-    </div>
-  </section>
-{% endif %}
 <style>
 
 
@@ -4541,6 +4457,91 @@ overlay.addEventListener(
 })();
 </script>
 </section>
+{% assign reviews_count = 0 %}
+{% assign reviews_total = 0 %}
+
+{% for block in section.blocks %}
+  {% if block.type == 'customer_review' %}
+    {% assign reviews_count = reviews_count | plus: 1 %}
+    {% assign reviews_total = reviews_total | plus: block.settings.rating %}
+  {% endif %}
+{% endfor %}
+
+{% if reviews_count > 0 %}
+  {% assign reviews_average = reviews_total | times: 1.0 | divided_by: reviews_count %}
+
+  <section class="pour-reviews" data-pour-reviews>
+    <div class="pour-reviews__summary">
+      <div class="pour-reviews__score">
+        {{ reviews_average | round: 1 }}
+      </div>
+      <div class="pour-reviews__stars">★★★★★</div>
+      <div class="pour-reviews__count">
+        Basé sur {{ reviews_count }} avis
+      </div>
+    </div>
+
+    <div class="pour-reviews__list" data-reviews-list>
+      {% for block in section.blocks %}
+        {% if block.type == 'customer_review' %}
+          <article
+            class="pour-review"
+            data-review-item
+            {{ block.shopify_attributes }}
+          >
+            <div class="pour-review__customer">
+              <div class="pour-review__name">
+                {{ block.settings.customer_name | escape }}
+                {{ block.settings.country_flag }}
+              </div>
+
+              {% if block.settings.verified %}
+                <div class="pour-review__verified">
+                  <span>✓</span> Acheteur vérifié
+                </div>
+              {% endif %}
+
+              <div class="pour-review__stars">
+                {% for i in (1..5) %}
+                  {% if i <= block.settings.rating %}
+                    ★
+                  {% else %}
+                    <span class="is-empty">★</span>
+                  {% endif %}
+                {% endfor %}
+              </div>
+
+              <div class="pour-review__details">
+                <p><strong>Recommande ?</strong>
+                  {{ block.settings.recommend | default: 'Non' }}
+                </p>
+                {% if block.settings.size != blank %}
+                  <p><strong>Taille</strong> {{ block.settings.size | escape }}</p>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="pour-review__content">
+              <div class="pour-review__comment">
+                {{ block.settings.comment | escape | newline_to_br }}
+              </div>
+            </div>
+
+            <div class="pour-review__date">
+              {{ block.settings.review_date | escape }}
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="pour-reviews__pagination" data-reviews-pagination>
+      <button type="button" data-reviews-prev aria-label="Page précédente">‹</button>
+      <div data-reviews-pages></div>
+      <button type="button" data-reviews-next aria-label="Page suivante">›</button>
+    </div>
+  </section>
+{% endif %}
 <script>
 (function () {
 
