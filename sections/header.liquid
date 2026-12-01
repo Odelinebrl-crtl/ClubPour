@@ -548,7 +548,7 @@ href="{{ section.settings.cart_google_review_url | default: 'https://g.page/r/CZ
 
   <div class="cart-drawer__free-shipping-labels">
     <span>0 €</span>
-    <span>100 €</span>
+    <span>150 €</span>
   </div>
 </div>
 {% endif %}
@@ -2783,7 +2783,7 @@ window.setTimeout(() => {
 ========================================================= */
 
 function updateFreeShippingProgress(cart) {
-  const threshold = 10000;
+  const threshold = 15000;
 
   const progressElement =
     document.querySelector(
@@ -3236,7 +3236,7 @@ const imageHTML = item.image
   <div
     class="cart-drawer__total cart-drawer__delivery-from"
     data-delivery-from
-    ${cart.total_price >= 10000 ? 'hidden' : ''}
+    ${cart.total_price >= 15000 ? 'hidden' : ''}
   >
     <span>FRAIS DE LIVRAISON À PARTIR DE</span>
     <span>4,42 €</span>
