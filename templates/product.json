@@ -43,15 +43,30 @@
         "customer_review_gULUGK": {
           "type": "customer_review",
           "settings": {
-            "customer_name": "",
-            "product_name": "",
-            "country_flag": "",
+            "customer_name": "Florent SZELESTAN",
+            "product_name": "T-shirt PEPERONCINO",
+            "country_flag": "🇫🇷",
             "rating": 5,
             "verified": true,
             "recommend": "Oui",
-            "size": "",
-            "review_date": "",
-            "comment": ""
+            "size": "XS",
+            "review_date": "21/11/2026",
+            "comment": "Excellent au top"
+          }
+        },
+        "customer_review_zWxipd": {
+          "type": "customer_review",
+          "settings": {
+            "customer_name": "Alexia PARMENTIER",
+            "product_name": "T-shirt AMARENA",
+            "review_image": "shopify://shop_images/IMG_9350.jpg",
+            "country_flag": "🇫🇷",
+            "rating": 5,
+            "verified": true,
+            "recommend": "Oui",
+            "size": "S",
+            "review_date": "18/11/2026",
+            "comment": "J'avais trop hâte de recevoir mon t-shirt , il est magnifique , la qualité du tissu est juste dingue , et le rendu portée un bonheur la coupe mixte j'adore car monsieur comme moi pouvons le porter , même après plusieurs lavage il reste impeccable en plus d'être une marque qui ce distingue , les articles sont vraiment d'une grande qualité et de nos jours ça fait vraiment plaisir , hâte de découvrir la nouvelle collection 002 . Merci pour votre livraison rapide"
           }
         },
         "customer_review_mJ8xJY": {
@@ -102,6 +117,7 @@
         "customer_review_pVCm8h",
         "customer_review_k8CGM4",
         "customer_review_gULUGK",
+        "customer_review_zWxipd",
         "customer_review_mJ8xJY",
         "customer_review_7j64Rp",
         "customer_review_WG9zyY"
