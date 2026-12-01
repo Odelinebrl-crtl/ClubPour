@@ -17,6 +17,7 @@
           "settings": {
             "customer_name": "Mael LAVOISIER",
             "product_name": "T-shirt AMARENA",
+            "product_url": "shopify://products/t-shirt-amarena",
             "review_image": "shopify://shop_images/IMG_9351.jpg",
             "country_flag": "🇫🇷",
             "rating": 5,
@@ -32,6 +33,7 @@
           "settings": {
             "customer_name": "Florent SZELESTAN",
             "product_name": "T-shirt PEPERONCINO",
+            "product_url": "shopify://products/t-shirt-peperoncino",
             "country_flag": "🇫🇷",
             "rating": 5,
             "verified": true,
@@ -46,6 +48,7 @@
           "settings": {
             "customer_name": "Alexia PARMENTIER",
             "product_name": "T-shirt AMARENA",
+            "product_url": "shopify://products/t-shirt-amarena",
             "review_image": "shopify://shop_images/IMG_9350.jpg",
             "country_flag": "🇫🇷",
             "rating": 5,
@@ -61,6 +64,7 @@
           "settings": {
             "customer_name": "Doriane ORVAIN",
             "product_name": "T-shirt AMARENA",
+            "product_url": "shopify://products/t-shirt-amarena",
             "country_flag": "🇫🇷",
             "rating": 5,
             "verified": true,
@@ -75,6 +79,7 @@
           "settings": {
             "customer_name": "Eric BROUILLER",
             "product_name": "T-shirt PEPERONCINO",
+            "product_url": "shopify://products/t-shirt-peperoncino",
             "country_flag": "🇫🇷",
             "rating": 5,
             "verified": true,
@@ -89,6 +94,7 @@
           "settings": {
             "customer_name": "Chloé REMY",
             "product_name": "T-shirt RIVIERA",
+            "product_url": "shopify://products/t-shirt-riviera",
             "review_image": "shopify://shop_images/IMG_9349.jpg",
             "country_flag": "🇫🇷",
             "rating": 5,
