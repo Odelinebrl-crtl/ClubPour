@@ -16,6 +16,8 @@
           "type": "customer_review",
           "settings": {
             "customer_name": "Chloé REMY",
+            "product_name": "T-shirt RIVIERA",
+            "review_image": "shopify://shop_images/IMG_9349.jpg",
             "country_flag": "🇫🇷",
             "rating": 5,
             "verified": true,
