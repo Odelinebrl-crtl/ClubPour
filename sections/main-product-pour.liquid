@@ -981,6 +981,93 @@
   <div class="product-page-pour__style-with-grid">
   </div>
 </div>
+
+{% assign reviews_count = 0 %}
+{% assign reviews_total = 0 %}
+
+{% for block in section.blocks %}
+  {% if block.type == 'customer_review' %}
+    {% assign reviews_count = reviews_count | plus: 1 %}
+    {% assign reviews_total = reviews_total | plus: block.settings.rating %}
+  {% endif %}
+{% endfor %}
+
+{% if reviews_count > 0 %}
+  {% assign reviews_average = reviews_total | times: 1.0 | divided_by: reviews_count %}
+
+  <section class="pour-reviews" data-pour-reviews>
+    <div class="pour-reviews__summary">
+      <div class="pour-reviews__score">
+        {{ reviews_average | round: 1 }}
+      </div>
+      <div class="pour-reviews__stars">★★★★★</div>
+      <div class="pour-reviews__count">
+        Basé sur {{ reviews_count }} avis
+      </div>
+    </div>
+
+    <div class="pour-reviews__list" data-reviews-list>
+      {% for block in section.blocks %}
+        {% if block.type == 'customer_review' %}
+          <article
+            class="pour-review"
+            data-review-item
+            {{ block.shopify_attributes }}
+          >
+            <div class="pour-review__customer">
+              <div class="pour-review__name">
+                {{ block.settings.customer_name | escape }}
+                {{ block.settings.country_flag }}
+              </div>
+
+              {% if block.settings.verified %}
+                <div class="pour-review__verified">
+                  <span>✓</span> Acheteur vérifié
+                </div>
+              {% endif %}
+
+              <div class="pour-review__stars">
+                {% for i in (1..5) %}
+                  {% if i <= block.settings.rating %}
+                    ★
+                  {% else %}
+                    <span class="is-empty">★</span>
+                  {% endif %}
+                {% endfor %}
+              </div>
+
+              <div class="pour-review__details">
+                <p><strong>Recommande ?</strong>
+                  {{ block.settings.recommend | default: 'Non' }}
+                </p>
+                {% if block.settings.size != blank %}
+                  <p><strong>Taille</strong> {{ block.settings.size | escape }}</p>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="pour-review__content">
+              <div class="pour-review__comment">
+                {{ block.settings.comment | escape | newline_to_br }}
+              </div>
+            </div>
+
+            <div class="pour-review__date">
+              {{ block.settings.review_date | escape }}
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="pour-reviews__pagination" data-reviews-pagination>
+      <button type="button" data-reviews-prev aria-label="Page précédente">‹</button>
+      <div data-reviews-pages></div>
+      <button type="button" data-reviews-next aria-label="Page suivante">›</button>
+    </div>
+  </section>
+{% endif %}
+
 <style>
 
 
@@ -3901,6 +3988,182 @@ aspect-ratio: 3 / 4 !important;
     margin-bottom: 13px;
   }
 }
+
+/* =========================================
+   AVIS CLIENTS — POUR
+========================================= */
+
+.pour-reviews {
+  width: 100%;
+  padding: 70px 5% 80px;
+  background: #fff;
+  color: #111;
+}
+
+.pour-reviews__summary {
+  margin-bottom: 75px;
+}
+
+.pour-reviews__score {
+  display: inline-block;
+  font-size: 42px;
+  font-weight: 600;
+  margin-right: 12px;
+}
+
+.pour-reviews__stars {
+  display: inline-block;
+  font-size: 27px;
+  letter-spacing: 1px;
+}
+
+.pour-reviews__count {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #555;
+  text-decoration: underline;
+}
+
+.pour-review {
+  display: grid;
+  grid-template-columns: 35% 1fr 100px;
+  gap: 30px;
+  padding: 40px 0;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.pour-review__name {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.pour-review__verified {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.pour-review__verified span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  font-size: 11px;
+  margin-right: 5px;
+}
+
+.pour-review__stars {
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.pour-review__stars .is-empty {
+  color: #ccc;
+}
+
+.pour-review__details {
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+.pour-review__details p {
+  margin: 4px 0;
+}
+
+.pour-review__details strong {
+  display: inline-block;
+  min-width: 105px;
+}
+
+.pour-review__content {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.pour-review__date {
+  text-align: right;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.pour-reviews__pagination {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding-top: 45px;
+}
+
+.pour-reviews__pagination.is-visible {
+  display: flex;
+}
+
+.pour-reviews__pagination button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 24px;
+  color: #111;
+}
+
+.pour-reviews__pagination button:disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+.pour-reviews__pagination [data-reviews-pages] {
+  display: flex;
+  gap: 8px;
+}
+
+.pour-reviews__pagination [data-page] {
+  width: 42px;
+  height: 42px;
+  font-size: 15px;
+}
+
+.pour-reviews__pagination [data-page].is-active {
+  background: #111;
+  color: #fff;
+}
+
+@media(max-width: 768px) {
+  .pour-reviews {
+    padding: 45px 20px 60px;
+  }
+
+  .pour-reviews__summary {
+    margin-bottom: 35px;
+  }
+
+  .pour-review {
+    grid-template-columns: 1fr auto;
+    gap: 15px;
+    padding: 28px 0;
+  }
+
+  .pour-review__customer {
+    grid-column: 1;
+  }
+
+  .pour-review__content {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .pour-review__date {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .pour-review__details {
+    margin-top: 15px;
+  }
+}
+
 </style>
 
 <script>
@@ -5640,6 +5903,75 @@ if (
 
 
 
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-pour-reviews]').forEach(function (section) {
+    const reviews = Array.from(section.querySelectorAll('[data-review-item]'));
+    const pagination = section.querySelector('[data-reviews-pagination]');
+    const pagesContainer = section.querySelector('[data-reviews-pages]');
+    const previous = section.querySelector('[data-reviews-prev]');
+    const next = section.querySelector('[data-reviews-next]');
+
+    const perPage = 5;
+    const totalPages = Math.ceil(reviews.length / perPage);
+    let currentPage = 1;
+
+    if (totalPages <= 1) return;
+
+    pagination.classList.add('is-visible');
+
+    function renderPage() {
+      reviews.forEach(function (review, index) {
+        review.style.display =
+          index >= (currentPage - 1) * perPage &&
+          index < currentPage * perPage
+            ? 'grid'
+            : 'none';
+      });
+
+      pagesContainer.innerHTML = '';
+
+      for (let page = 1; page <= totalPages; page++) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = page;
+        button.setAttribute('data-page', page);
+
+        if (page === currentPage) {
+          button.classList.add('is-active');
+        }
+
+        button.addEventListener('click', function () {
+          currentPage = page;
+          renderPage();
+        });
+
+        pagesContainer.appendChild(button);
+      }
+
+      previous.disabled = currentPage === 1;
+      next.disabled = currentPage === totalPages;
+    }
+
+    previous.addEventListener('click', function () {
+      if (currentPage > 1) {
+        currentPage--;
+        renderPage();
+      }
+    });
+
+    next.addEventListener('click', function () {
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderPage();
+      }
+    });
+
+    renderPage();
+  });
+});
+</script>
+
 {% schema %}
 {
   "name": "Produit POUR",
@@ -5726,6 +6058,67 @@ if (
   "unit": "px",
   "default": 11
 }
-  ]
+  
+  ],
+  "blocks": [
+    {
+      "type": "customer_review",
+      "name": "Avis client",
+      "settings": [
+        {
+          "type": "text",
+          "id": "customer_name",
+          "label": "Nom de l'acheteur"
+        },
+        {
+          "type": "text",
+          "id": "country_flag",
+          "label": "Drapeau du pays (emoji)"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Nombre d'étoiles",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Acheteur vérifié",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "recommend",
+          "label": "Recommande le produit",
+          "options": [
+            { "value": "Oui", "label": "Oui" },
+            { "value": "Non", "label": "Non" }
+          ],
+          "default": "Oui"
+        },
+        {
+          "type": "text",
+          "id": "size",
+          "label": "Taille achetée"
+        },
+        {
+          "type": "text",
+          "id": "review_date",
+          "label": "Date de l'avis",
+          "info": "Exemple : 09/04/26"
+        },
+        {
+          "type": "textarea",
+          "id": "comment",
+          "label": "Commentaire"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 50
 }
 {% endschema %}
