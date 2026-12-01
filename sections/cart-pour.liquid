@@ -199,9 +199,10 @@
 
 {% if request.locale.iso_code == 'fr' and localization.country.iso_code == 'FR' and cart.currency.iso_code == 'EUR' %}
 
-  {% assign free_shipping_threshold = 10000 %}
-  {% assign free_shipping_remaining = free_shipping_threshold | minus: cart.total_price %}
-  {% assign free_shipping_progress = cart.total_price | times: 100.0 | divided_by: free_shipping_threshold | at_most: 100 %}
+  
+{% assign free_shipping_threshold = 15000 %}
+{% assign free_shipping_remaining = free_shipping_threshold | minus: cart.total_price %}
+{% assign free_shipping_progress = cart.total_price | times: 100.0 | divided_by: free_shipping_threshold | at_most: 100 %}
 {% assign free_shipping_remaining_money = free_shipping_remaining | money_without_currency | append: ' €' %}
 
 <a
@@ -216,42 +217,31 @@
     ({{ section.settings.google_review_count }} avis)
   </span>
 </a>
-{% if false %}
-  <div class="cart-pour__free-shipping">
 
-    <p class="cart-pour__free-shipping-text">
+<div class="cart-pour__free-shipping">
 
-      {% if cart.total_price >= free_shipping_threshold %}
+  <p class="cart-pour__free-shipping-text">
+    {% if cart.total_price >= free_shipping_threshold %}
+      {{ 'cart_pour.free_shipping_unlocked' | t }}
+    {% else %}
+      {{ 'cart_pour.free_shipping_remaining' | t: amount: free_shipping_remaining_money }}
+    {% endif %}
+  </p>
 
-        {{ 'cart_pour.free_shipping_unlocked' | t }}
-
-      {% else %}
-
-        {{ 'cart_pour.free_shipping_remaining' | t: amount: free_shipping_remaining_money }}
-
-      {% endif %}
-
-    </p>
-
-    <div class="cart-pour__free-shipping-track">
-
-      <div
-        class="cart-pour__free-shipping-progress"
-        style="width: {{ free_shipping_progress }}%;"
-      ></div>
-
-    </div>
-
-    <div class="cart-pour__free-shipping-labels">
-
-      <span>0 €</span>
-
-      <span>100 €</span>
-
-    </div>
-
+  <div class="cart-pour__free-shipping-track">
+    <div
+      class="cart-pour__free-shipping-progress"
+      style="width: {{ free_shipping_progress }}%;"
+    ></div>
   </div>
-{% endif %}
+
+  <div class="cart-pour__free-shipping-labels">
+    <span>0 €</span>
+    <span>150 €</span>
+  </div>
+
+</div>
+
 {% endif %}
 
 <div class="cart-pour__summary-line">
