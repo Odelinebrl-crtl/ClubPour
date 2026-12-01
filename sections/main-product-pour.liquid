@@ -4108,7 +4108,16 @@ aspect-ratio: 3 / 4 !important;
   max-height: 260px;
   object-fit: cover;
 }
+.pour-review__product-link {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity .2s ease;
+}
 
+.pour-review__product-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 </style>
 
@@ -4546,12 +4555,23 @@ overlay.addEventListener(
           
 <div class="pour-review__details">
 
-  {% if block.settings.product_name != blank %}
-    <p>
-      <strong>Produit</strong>
+{% if block.settings.product_name != blank %}
+  <p>
+    <strong>Produit</strong>
+
+    {% if block.settings.product_url != blank %}
+      <a
+        href="{{ block.settings.product_url }}"
+        class="pour-review__product-link"
+      >
+        {{ block.settings.product_name | escape }}
+      </a>
+    {% else %}
       {{ block.settings.product_name | escape }}
-    </p>
-  {% endif %}
+    {% endif %}
+
+  </p>
+{% endif %}
 
   <p>
     <strong>Recommande ?</strong>
