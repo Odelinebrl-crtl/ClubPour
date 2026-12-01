@@ -4563,13 +4563,23 @@ overlay.addEventListener(
               </div>
 
               <div class="pour-review__details">
+{% if block.settings.product_name != blank %}
+  <p>
+    <strong>Produit</strong>
 
-                {% if block.settings.product_name != blank %}
-                  <p>
-                    <strong>Produit</strong>
-                    {{ block.settings.product_name | escape }}
-                  </p>
-                {% endif %}
+    {% if block.settings.product_url != blank %}
+      <a
+        href="{{ block.settings.product_url }}"
+        class="pour-review__product-link"
+      >
+        {{ block.settings.product_name | escape }}
+      </a>
+    {% else %}
+      {{ block.settings.product_name | escape }}
+    {% endif %}
+
+  </p>
+{% endif %}
 
                 <p>
                   <strong>Recommande ?</strong>
