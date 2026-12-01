@@ -12,20 +12,6 @@
     "main": {
       "type": "main-product-pour",
       "blocks": {
-        "customer_review_pVCm8h": {
-          "type": "customer_review",
-          "settings": {
-            "customer_name": "",
-            "product_name": "",
-            "country_flag": "🇫🇷",
-            "rating": 5,
-            "verified": true,
-            "recommend": "Oui",
-            "size": "",
-            "review_date": "",
-            "comment": ""
-          }
-        },
         "customer_review_k8CGM4": {
           "type": "customer_review",
           "settings": {
@@ -115,7 +101,6 @@
         }
       },
       "block_order": [
-        "customer_review_pVCm8h",
         "customer_review_k8CGM4",
         "customer_review_gULUGK",
         "customer_review_zWxipd",
