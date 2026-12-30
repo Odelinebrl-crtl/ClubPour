@@ -730,6 +730,81 @@ const shouldDisplay =
     });
   });
 });
+/* =========================================
+   CORRECTION DÉFILEMENT PRODUIT PAR PRODUIT
+   APRÈS FILTRAGE DES CATÉGORIES
+========================================= */
+
+const prevButton = section.querySelector(
+  '[data-pour-products-prev]'
+);
+
+const nextButton = section.querySelector(
+  '[data-pour-products-next]'
+);
+
+function moveCarousel(direction) {
+
+  const visibleProducts = Array.from(
+    track.querySelectorAll('.pour-product')
+  ).filter(function (product) {
+    return product.offsetWidth > 0;
+  });
+
+  if (visibleProducts.length === 0) return;
+
+  const productWidth = visibleProducts[0].offsetWidth;
+
+  const gap = parseFloat(
+    window.getComputedStyle(track).columnGap
+  ) || 0;
+
+  const step = productWidth + gap;
+
+  const maxScroll = Math.max(
+    0,
+    track.scrollWidth - track.clientWidth
+  );
+
+  const targetScroll = Math.max(
+    0,
+    Math.min(
+      track.scrollLeft + direction * step,
+      maxScroll
+    )
+  );
+
+  track.scrollTo({
+    left: targetScroll,
+    behavior: 'smooth'
+  });
+}
+
+if (prevButton && nextButton && track) {
+
+  prevButton.addEventListener(
+    'click',
+    function (event) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      moveCarousel(-1);
+    },
+    true
+  );
+
+  nextButton.addEventListener(
+    'click',
+    function (event) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      moveCarousel(1);
+    },
+    true
+  );
+
+}
 </script>
 
 
