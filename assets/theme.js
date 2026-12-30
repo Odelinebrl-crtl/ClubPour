@@ -1016,32 +1016,32 @@ function initPourProductsCarousel() {
       }
 
 
-      /* =====================================================
-         LARGEUR EXACTE D'UN PRODUIT
-      ===================================================== */
-
       function getProductStep() {
 
-        const firstProduct =
-          track.querySelector('.pour-product');
+  const visibleProducts = Array.from(
+    track.querySelectorAll('.pour-product')
+  ).filter(function (product) {
+    return product.offsetWidth > 0;
+  });
 
-        if (!firstProduct) {
-          return 0;
-        }
+  if (!visibleProducts.length) {
+    return 0;
+  }
 
-        const trackStyle =
-          window.getComputedStyle(track);
+  const firstProduct = visibleProducts[0];
 
-        const gap =
-          parseFloat(trackStyle.gap) || 0;
+  const trackStyle =
+    window.getComputedStyle(track);
 
-        const productWidth =
-          firstProduct.getBoundingClientRect().width;
+  const gap =
+    parseFloat(trackStyle.columnGap) || 0;
 
-        return productWidth + gap;
+  const productWidth =
+    firstProduct.getBoundingClientRect().width;
 
-      }
+  return productWidth + gap;
 
+}
 
       /* =====================================================
          FLÈCHE DROITE
